@@ -162,17 +162,6 @@ Then repeat the virtual-environment creation command.
 - The quiz is a simple interest-discovery activity, not a scientific test or a definitive recommendation. Use its results as a starting point for further research.
 - Career requirements differ by country, employer, and education system. Verify entry requirements using current and trustworthy sources.
 
-## Before deploying publicly
-
-This starter app is intended for learning and local development. Before making it public:
-
-- Replace the development secret key with a strong secret stored in an environment variable.
-- Disable Flask debug mode.
-- Add CSRF protection and appropriate login rate limits.
-- Configure secure session-cookie settings and HTTPS.
-- Use a production-ready server and hosting setup.
-- Review privacy, data-retention, and account-deletion practices.
-- Verify all career, education, and salary information with trustworthy sources.
 
 ## Future improvements
 
@@ -181,7 +170,3 @@ This starter app is intended for learning and local development. Before making i
 - Improve the quiz with more questions and clearer explanations of recommendations.
 - Allow users to customise roadmaps and set learning goals.
 - Add progress charts, reminders, and links to learning resources.
-
-## License
-
-No license has been added yet. Add a `LICENSE` file before allowing others to reuse or distribute this project.
