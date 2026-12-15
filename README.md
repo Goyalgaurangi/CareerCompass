@@ -1,85 +1,52 @@
 # CareerCompass
 
-**Explore careers. Discover your interests. Build your learning path.**
+#### Video Demo:  (https://drive.google.com/file/d/1tXyJNbeWAv1qurwMQq3LCQJih2oO0Wx2/view?usp=sharing)
 
-CareerCompass is a beginner-friendly career exploration web application built with **HTML, CSS, JavaScript, Python (Flask), and SQLite**. It helps students and other career explorers discover different job roles, understand the skills they may need, and organise their next learning steps.
+#### Description:
 
-> **Project status:** This is an educational starter project with sample career information. It is not yet a production-ready career counselling platform.
+CareerCompass is a career exploration and learning-planning web application. It is designed for students and other people who are unsure which career direction to explore. Choosing a career can feel confusing because there are many options, and it is not always clear what a particular job involves, which skills are useful, or what steps a beginner can take. CareerCompass brings basic career information and planning features together in one place so that users can explore options at their own pace.
 
-## Features
+The main goal of the project is to make career exploration easier to understand and more organised. A user can browse careers, search for a role, read information about it, answer a short interest-based quiz, and use a learning roadmap to see possible next steps. Registered users can save careers they want to revisit and track completed roadmap steps through a personal dashboard. The application is intended as a starting point for exploration, not as a professional career-counselling service or a tool that decides someone's future.
 
-- **Explore careers:** Browse sample roles across different career fields.
-- **Search and filter:** Find careers by name or category.
-- **Career details:** Read an introduction, typical work, useful skills, and education notes.
-- **Career discovery quiz:** Answer interest-based questions and view suggested career areas.
-- **Learning roadmaps:** Follow a simple, step-by-step roadmap for a career.
-- **User accounts:** Register, log in, and log out.
-- **Save careers:** Keep a list of careers you want to explore further.
-- **Learning tracker:** Mark roadmap steps as complete and view your progress on the dashboard.
+## Main Features
 
-## Technology used
+**Career exploration and search:** The careers page displays sample roles from different areas, including technology, design, business, finance, education, and engineering. Users can browse the available options and search or filter the list to find roles that interest them.
 
-| Part | Technology | Purpose |
-|---|---|---|
-| Frontend | HTML, CSS, JavaScript | Pages, layout, styling, and browser interactions |
-| Backend | Python, Flask | Application routes and server-side logic |
-| Database | SQLite | Stores user accounts, careers, saved careers, and learning progress |
-| Password security | Werkzeug | Hashes passwords before they are stored |
+**Career details:** Each career has a detail page with a short summary, examples of typical daily work, useful skills, and education notes. This helps users understand what a role may involve before deciding whether to research it further.
 
-## Run the project in GitHub Codespaces
+**Interest-based career quiz:** The quiz asks a small set of questions about activities and tasks a user may enjoy. The application uses the selected answers to show related career suggestions. The quiz is deliberately presented as a discovery aid rather than a formal aptitude or personality assessment. Its suggestions should be treated as ideas to investigate, not as a fixed judgement about a user's abilities.
 
-1. Open the repository in **GitHub Codespaces**.
-2. Open the terminal in VS Code (`Terminal` → `New Terminal`).
-3. Check that Python is available:
+**Learning roadmaps:** Sample roadmaps break a career learning journey into smaller steps. For example, a roadmap may begin with basic concepts, move on to relevant tools or skills, and finish with a beginner project. This structure is intended to make a large goal feel more manageable.
 
-   ```bash
-   python3 --version
-   ```
+**Accounts, saved careers, and progress tracking:** Users can register and log in. They can save careers for later and mark roadmap steps as complete. The dashboard brings saved careers and completed-step progress together so users can keep track of their exploration.
 
-4. Create a virtual environment:
+## Files and Project Structure
 
-   ```bash
-   python3 -m venv venv
-   ```
+- `app.py` contains the Python Flask application. It defines the website routes, handles form submissions, manages registration and login, reads and writes application data, creates the SQLite tables, and inserts the initial sample career and roadmap records. It also contains the quiz questions and the logic used to turn answers into career suggestions.
+- `requirements.txt` lists the Python packages needed to run the application. Installing these packages provides Flask and the supporting libraries used by the project.
+- `templates/base.html` is the shared page layout. It provides the common structure used by the other HTML pages.
+- `templates/index.html` contains the homepage and its introduction to CareerCompass.
+- `templates/careers.html` displays the career list and the controls used to explore available roles.
+- `templates/career_detail.html` displays information about an individual career and its learning roadmap.
+- `templates/auth.html` contains the account registration and login interface.
+- `templates/quiz.html` displays the career discovery questions.
+- `templates/quiz_results.html` displays the career suggestions generated from the quiz answers.
+- `templates/dashboard.html` displays a signed-in user's saved careers and learning progress.
+- `static/style.css` contains the visual design of the application, including layout, colours, spacing, and responsive styling.
+- `static/app.js` contains the small amount of client-side JavaScript used for browser interactions.
+- `careercompass.db` is created automatically when the application is first run. It stores user accounts, career records, roadmap steps, saved careers, and progress information. It is generated data and does not need to be created manually.
 
-5. Activate the virtual environment:
+## Technology Choices and Design Decisions
 
-   ```bash
-   source venv/bin/activate
-   ```
+I used **Python with Flask** for the backend because Flask makes it possible to build a small web application with clear routes and form handling without requiring a large framework. **HTML** is used to structure the pages, **CSS** is used to style them, and **JavaScript** supports simple interactions in the browser. This separation keeps the project understandable and makes it easier to improve one part without rewriting the whole application.
 
-6. Install the required packages:
+I chose **SQLite** for data storage because it is lightweight and works well for a small educational project. It does not require a separate database server, so the application can create and use its database file automatically. The database uses related tables for users, careers, roadmap steps, saved careers, and progress. This avoids storing all information in one large text field and allows the application to connect a user's saved items and progress to the relevant records.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+I included account-based saving and progress tracking because career exploration often happens over time. A user may want to compare several careers or return to a roadmap later rather than make every decision in one visit. I also chose a short quiz because it offers an approachable way to begin exploring, while keeping its limitations clear: a few preference questions cannot fully measure someone's interests, strengths, or suitability for a profession.
 
-7. Start the Flask application:
+## Running the Project
 
-   ```bash
-   python3 app.py
-   ```
-
-8. When Codespaces displays a notification that port **5000** is available, select **Open in Browser**. If no notification appears, open the **Ports** tab, find port `5000`, and open its forwarded address.
-
-Keep the terminal running while you use the application. To stop the server, press `Ctrl + C` in the terminal.
-
-## Run the project on your own computer
-
-You need **Python 3.10 or newer**.
-
-### Windows PowerShell
-
-```powershell
-py -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
-```
-
-Then visit <http://127.0.0.1:5000> in your browser.
-
-### macOS or Linux
+The project can be run in GitHub Codespaces or in a local Python environment. In the project terminal, create and activate a virtual environment, install the dependencies, and start the Flask application:
 
 ```bash
 python3 -m venv venv
@@ -88,85 +55,12 @@ pip install -r requirements.txt
 python3 app.py
 ```
 
-Then visit <http://127.0.0.1:5000> in your browser.
+When the server starts in GitHub Codespaces, open the forwarded port **5000** in the browser. The application creates `careercompass.db` and its initial sample data automatically on the first run. Keep the terminal session running while using the website.
 
-## Project structure
+## Limitations and Future Improvements
 
-```text
-CareerCompass/
-├── app.py                  # Flask application, routes, and database setup
-├── requirements.txt        # Python package dependencies
-├── careercompass.db        # SQLite database (created automatically)
-├── templates/              # HTML templates
-│   ├── base.html
-│   ├── index.html
-│   ├── careers.html
-│   ├── career_detail.html
-│   ├── auth.html
-│   ├── dashboard.html
-│   ├── quiz.html
-│   └── quiz_results.html
-└── static/
-    ├── app.js              # Frontend JavaScript
-    └── style.css           # Application styles
-```
+The career descriptions and roadmaps currently included are sample content. Salary figures shown for some roles are illustrative placeholders, not verified or guaranteed salary data. The global salary field is broad because salaries vary by country, experience, employer, and many other factors. Before using this information to make an important decision, users should check current requirements and salary information from reliable sources in the country where they plan to work.
 
-## Database
+The quiz is a basic interest-discovery feature and is not a scientifically validated assessment. Its results are suggestions only. The project is also an educational prototype rather than a production-ready service. Before public deployment, the development secret key must be replaced with a secure environment-based value, debug mode must be disabled, and additional protections such as CSRF protection, secure session settings, HTTPS, and appropriate privacy practices should be added.
 
-The app uses SQLite. On its first run, it creates `careercompass.db` in the project folder and adds the sample career records. User registrations, saved careers, and roadmap progress are stored in this database.
-
-If you want to start with a fresh database during development, stop the app and delete `careercompass.db`. The app will create a new one the next time it starts. **This permanently removes the accounts and progress stored in that local database.**
-
-## Troubleshooting
-
-### `python3: command not found`
-
-Check whether Python is installed in the Codespace. Try:
-
-```bash
-python --version
-```
-
-If neither command works, check the Codespace's Python setup before continuing.
-
-### `No module named flask`
-
-Make sure the virtual environment is activated, then run:
-
-```bash
-pip install -r requirements.txt
-```
-
-### `venv` creation fails
-
-Try installing the virtual-environment package in the Codespace:
-
-```bash
-sudo apt update
-sudo apt install python3-venv
-```
-
-Then repeat the virtual-environment creation command.
-
-### The website does not open
-
-- Confirm that `python3 app.py` is still running.
-- Open the **Ports** tab in Codespaces.
-- Check that port `5000` is forwarded and open its address.
-- Read the terminal output for any Python error messages.
-
-## Notes and limitations
-
-- The included career records and roadmaps are **sample content**. Review and expand them before using the app for real career decisions.
-- Salary information is placeholder guidance and should not be treated as verified salary data. Add reliable, up-to-date sources and specify the country, currency, experience level, and date before publishing salary figures.
-- The quiz is a simple interest-discovery activity, not a scientific test or a definitive recommendation. Use its results as a starting point for further research.
-- Career requirements differ by country, employer, and education system. Verify entry requirements using current and trustworthy sources.
-
-
-## Future improvements
-
-- Add more career fields and country-specific career information.
-- Add trusted sources and regularly updated salary and job-market information.
-- Improve the quiz with more questions and clearer explanations of recommendations.
-- Allow users to customise roadmaps and set learning goals.
-- Add progress charts, reminders, and links to learning resources.
+Possible future improvements include adding more careers and country-specific information, linking to trustworthy education and learning resources, updating salary information with cited sources, expanding the quiz, and adding more detailed progress visualisations. These improvements would make CareerCompass more useful while keeping its central purpose the same: helping people explore options and plan practical next steps.
